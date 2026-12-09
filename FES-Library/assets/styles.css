@@ -6,6 +6,7 @@
   font-family: 'Roboto', sans-serif;
 }
 
+
 nav {
   height: 80px;
   display: flex;
@@ -40,6 +41,8 @@ li {
   color: #7342d6;
   font-weight: bold;
   padding: 8px;
+  position: relative;
+  text-underline-offset: 5px;
 }
 .nav__link:hover {
   text-decoration: underline;
@@ -49,6 +52,25 @@ li {
   border-radius: 4px;
 }
 
+.nav__link:not(.nav__link--primary)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: currentColor
+  transform: translateX(-50%);
+  transition: width 300ms ease; 
+}
+
+.nav__link:not(.nav__link--primary):hover::after {
+  width: 76%;
+}
+
+.nav__link:not(.nav__link--primary):hover {
+  text-decoration: none;
+}
 
 .nav__link--primary:hover {
   text-decoration: none;
@@ -116,9 +138,14 @@ button:active {
   background-color: #7342d6;
   color: white;
   padding: 12px 24px;
-  font-size: 20px;
   border-radius: 4px;
   border: none;
+  font-size: 20px;
+  transition: background-color 300ms ease;
+}
+
+.btn:hover {
+  background-color: #5e35b1;
 }
 
 .purple {
@@ -200,7 +227,7 @@ LANDING
 */
 
 #landing {
-  background-color: rgba(115, 66, 214, 0.1)
+  background-color: rgba(115, 66, 214, 0.1);;
 }
 
 header {
@@ -300,6 +327,7 @@ HIGHLIGHTS
   height: 12vw; 
   bottom: 1px;
   left: 0;
+  top: auto;
   z-index: 1;
   background-size: cover;
   background-repeat: no-repeat;
@@ -316,6 +344,7 @@ HIGHLIGHTS
   width: calc(100% / 3);
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-direction: column;
 }
 
@@ -350,7 +379,7 @@ FEATURES
 */
 
 #features {
-  height: 1000px
+  height: 1000px;
   padding-top: 8vw;
   background-color: rgba(115, 66, 214, 0.1);
 }
@@ -403,6 +432,17 @@ FEATURES
   color: #bfbfbf;
 }
 
+
+/*
+
+RECENT
+
+*/
+
+#recent {
+  padding-top: 8vw;
+}
+
 /* 
 
 EXPLORE
@@ -424,12 +464,13 @@ footer {
 }
 
 .footer__logo {
-  display: flex;
+  width: 160px;
+  filter: grayscale(1) invert(1);
+  margin-bottom: 8px;
 }
 
 .footer__logo--img {
-  width: 160px;
-  filter: grayscale(1) invert(1);
+  display: flex;
 }
 
 .footer__link,
