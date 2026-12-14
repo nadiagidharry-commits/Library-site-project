@@ -59,7 +59,7 @@ li {
   bottom: 0;
   width: 0;
   height: 2px;
-  background-color: currentColor
+  background-color: currentColor;
   transform: translateX(-50%);
   transition: width 300ms ease; 
 }
@@ -102,11 +102,6 @@ p {
 a {
   text-decoration: none;
 }
-
-a:hover {
-  text-decoration: underline;
-}
-
 
 
 
@@ -404,14 +399,20 @@ FEATURES
   cursor: not-allowed;
 }
 
-.book:hover .book__img {
-  transform: scale(1.03);
+.book:hover .book__img--wrapper > img {
+  transform: scale(1.05);
+}
+
+.no-cursor {
+  cursor: not-allowed;
 }
 
 .book__title {
   font-size: 20px;
   margin-bottom: 8px;
+  text-underline-offset: 4px;
 }
+
 
 .book__title:hover {
   text-decoration: underline;
