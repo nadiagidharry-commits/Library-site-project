@@ -154,6 +154,7 @@ button:active {
 .btn__menu {
   background-color: transparent;
   font-size: 40px;
+  text-align: center;
   border: none;
   color: #7342d6;
   display: none;
@@ -482,7 +483,7 @@ footer {
 
 
 .footer__link {
-  position:relative
+  position:relative;
   padding: 0 8px;
 }
 
@@ -539,15 +540,26 @@ footer {
 
 
 /* SMALL PHONES, LARGE SMARTPHONES */
-@media (max-width: 550px) {
-  .btn__menu {
-    display: block;
+
+
+/*
+
+RESPONSIVENESS PHONES
+
+
+*/ 
+
+
+@media(max-width: 550px) {
+    .nav__links {
+        display: none;
   }
 
-  .nav__links {
-    display: none;
+    .btn__menu {
+         display: block;
   }
-
+}
+ 
   .highlight {
     width: 100%;
   }
